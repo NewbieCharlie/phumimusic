@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | PHUMI MUSIC</title>
+    <meta name="description" content="Get in touch with the Phumi Music support team. We are here to help you navigate your music distribution journey.">
+    <meta name="keywords" content="music distribution, free music distribution, spotify, apple music, independent artists, record labels, music industry">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://phumimusic.com/contact.html">
+    <meta property="og:title" content="Contact Us | PHUMI MUSIC">
+    <meta property="og:description" content="Get in touch with the Phumi Music support team. We are here to help you navigate your music distribution journey.">
+    <meta property="og:image" content="https://phumimusic.com/assets/hero.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://phumimusic.com/contact.html">
+    <meta property="twitter:title" content="Contact Us | PHUMI MUSIC">
+    <meta property="twitter:description" content="Get in touch with the Phumi Music support team. We are here to help you navigate your music distribution journey.">
+    <meta property="twitter:image" content="https://phumimusic.com/assets/hero.jpg">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://phumimusic.com/contact.html">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v3 via CDN -->
+    <link rel="stylesheet" href="styles.css">
+    
+    
+    <style>
+        /* Base styles for animations (Subagent Beta will handle the JS) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Hero background pattern */
+        .hero-bg {
+            background-image: 
+                linear-gradient(to bottom, rgba(249, 115, 22, 0.8), rgba(180, 83, 9, 0.9)),
+                url('assets/hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+    <script src="app.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
+
+        <!-- Header -->
+    <header class="bg-black text-white py-4 px-6 fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center relative">
+            <!-- Left Menu -->
+            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-end pr-10">
+                <a href="index.html" class="hover:text-[#FF0055] transition-colors uppercase">Home</a>
+                <a href="about.html" class="hover:text-[#FF0055] transition-colors uppercase">About</a>
+                <a href="faq.html" class="hover:text-[#FF0055] transition-colors uppercase">FAQ</a>
+            </nav>
+            
+            <!-- Center Logo -->
+            <div class="flex-shrink-0 flex justify-center">
+                <a href="index.html" class="hover:opacity-80 transition-opacity">
+                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-12 object-contain">
+                </a>
+            </div>
+
+            <!-- Right Menu -->
+            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-start pl-10">
+                <a href="news.html" class="hover:text-[#FF0055] transition-colors uppercase">News</a>
+                <a href="terms.html" class="hover:text-[#FF0055] transition-colors uppercase">Terms</a>
+                <a href="contact.html" class="hover:text-[#FF0055] transition-colors uppercase">Contact</a>
+            </nav>
+            
+            <!-- Login Button -->
+            <div class="absolute right-0 top-1/2 transform -translate-y-1/2">
+                <a href="https://platform.phumimusic.com" class="hidden lg:block bg-[#FF0055] hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full text-sm transition-colors hover-lift">
+                    LOGIN
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden absolute right-0 top-1/2 transform -translate-y-1/2 text-white hover:text-[#FF0055] focus:outline-none z-[60]">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[55] flex flex-col items-center justify-center transform translate-x-full transition-transform duration-300 md:hidden">
+        <nav class="flex flex-col gap-6 text-center text-xl font-bold tracking-widest uppercase w-full px-10">
+            <a href="index.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">Home</a>
+            <a href="about.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">About</a>
+            <a href="faq.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">FAQ</a>
+            <a href="news.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">News</a>
+            <a href="terms.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">Terms</a>
+            <a href="contact.html" class="text-white hover:text-[#FF0055] transition-colors py-2 border-b border-white/10 w-full">Contact</a>
+            <a href="https://platform.phumimusic.com" class="mt-4 bg-[#FF0055] hover:bg-pink-600 text-white font-bold py-4 rounded-full text-lg transition-colors w-full">LOGIN</a>
+        </nav>
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-24 min-h-screen relative z-20 bg-[url('assets/policy_bg.jpg')] bg-cover bg-center bg-fixed">
+        <!-- Dark glass overlay -->
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-[4px] z-0"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            
+            <!-- Hero Banner -->
+            <div class="text-center mb-16 reveal active">
+                <h2 class="text-xl md:text-2xl font-bold tracking-[0.3em] text-[#FF0055] mb-4 drop-shadow-md uppercase">Support</h2>
+                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black text-white uppercase tracking-wider mb-8 drop-shadow-lg">Get In Touch</h1>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#FF0055] to-orange-500 mx-auto rounded-full shadow-[0_0_15px_rgba(255,0,85,0.6)]"></div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 reveal">
+                
+                <!-- Left: Contact Information -->
+                <div class="flex flex-col justify-center space-y-10">
+                    <div>
+                        <h3 class="text-3xl font-bold text-white mb-6">We'd love to hear from you</h3>
+                        <p class="text-gray-400 text-lg leading-relaxed font-light">
+                            Whether you have a question about distribution, royalties, or just want to say hi, our team is ready to answer all your questions. Drop us a line!
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Email -->
+                        <div class="flex items-start bg-black/40 backdrop-blur-md p-6 rounded-2xl border border-white/5 hover:border-[#FF0055]/30 transition-colors">
+                            <div class="bg-[#FF0055]/20 p-4 rounded-xl mr-6">
+                                <svg class="w-8 h-8 text-[#FF0055]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Email Us</h4>
+                                <a href="mailto:info@phumimusic.com" class="text-orange-400 hover:text-[#FF0055] text-lg font-light transition-colors">info@phumimusic.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Headquarters -->
+                        <div class="flex items-start bg-black/40 backdrop-blur-md p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition-colors">
+                            <div class="bg-orange-500/20 p-4 rounded-xl mr-6">
+                                <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Headquarters</h4>
+                                <p class="text-gray-400 font-light">Phnom Penh 12000<br>Cambodia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-10 rounded-[2rem] shadow-2xl">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-gray-300 uppercase tracking-widest mb-2">Name</label>
+                                <input type="text" id="name" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#FF0055] focus:ring-1 focus:ring-[#FF0055] transition-all" placeholder="John Doe">
+                            </div>
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-300 uppercase tracking-widest mb-2">Email</label>
+                                <input type="email" id="email" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#FF0055] focus:ring-1 focus:ring-[#FF0055] transition-all" placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <!-- Subject -->
+                        <div>
+                            <label for="subject" class="block text-sm font-semibold text-gray-300 uppercase tracking-widest mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#FF0055] focus:ring-1 focus:ring-[#FF0055] transition-all" placeholder="How can we help?">
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-300 uppercase tracking-widest mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#FF0055] focus:ring-1 focus:ring-[#FF0055] transition-all resize-none" placeholder="Write your message here..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-[#FF0055] hover:bg-pink-600 text-white font-bold py-4 rounded-xl text-sm tracking-widest uppercase transition-colors shadow-[0_0_20px_rgba(255,0,85,0.4)] hover-lift mt-4">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-10 pb-12 relative overflow-hidden bg-[url('assets/footer_bg.jpg')] bg-cover bg-center">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-[2px] z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-8">
+
+                <div class="col-span-1 md:col-span-2">
+                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-16 mb-8 opacity-90">
+                    <p class="text-gray-400 text-lg max-w-sm font-light leading-relaxed">
+                        Empowering independent artists with free, unlimited music distribution and powerful tools to grow their careers.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-[#FF0055] pl-3">Explore</h4>
+                    <ul class="space-y-4 text-gray-400 font-light">
+                        <li><a href="index.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">About</a></li>
+                        <li><a href="faq.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-orange-500 pl-3">Support</h4>
+                    <ul class="space-y-4 text-gray-400 font-light">
+                        <li><a href="contact.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Contact Us</a></li>
+                        <li><a href="cookies.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Cookies</a></li>
+                        <li><a href="privacy.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex justify-center items-center text-sm text-gray-500 font-light mt-12">
+                <p>&copy; 2026 Phumi Music. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
