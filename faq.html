@@ -3,229 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ - Help Center | PHUMI MUSIC</title>
-    <meta name="description" content="Have questions about music distribution? Find answers on royalties, uploads, and more in the Phumi Music FAQ.">
-    <meta name="keywords" content="music distribution, free music distribution, spotify, apple music, independent artists, record labels, music industry">
-    
-    <!-- Open Graph / Facebook -->
+    <title>FAQ – Phumi Music | Frequently Asked Questions</title>
+    <meta name="description" content="Find answers to common questions about Phumi Music — music distribution, royalties, store delivery, account setup, and more.">
+    <meta name="keywords" content="phumi music faq, music distribution questions, how does music distribution work, royalties faq, spotify distribution">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://phumimusic.com/faq.html">
-    <meta property="og:title" content="FAQ - Help Center | PHUMI MUSIC">
-    <meta property="og:description" content="Have questions about music distribution? Find answers on royalties, uploads, and more in the Phumi Music FAQ.">
+    <meta property="og:title" content="FAQ – Phumi Music">
+    <meta property="og:description" content="Answers to your questions about Phumi Music distribution, royalties, and platform support.">
     <meta property="og:image" content="https://phumimusic.com/assets/hero.jpg">
-
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://phumimusic.com/faq.html">
-    <meta property="twitter:title" content="FAQ - Help Center | PHUMI MUSIC">
-    <meta property="twitter:description" content="Have questions about music distribution? Find answers on royalties, uploads, and more in the Phumi Music FAQ.">
+    <meta property="twitter:title" content="FAQ – Phumi Music">
+    <meta property="twitter:description" content="Answers to common questions about Phumi Music.">
     <meta property="twitter:image" content="https://phumimusic.com/assets/hero.jpg">
-    
-    <!-- Canonical -->
     <link rel="canonical" href="https://phumimusic.com/faq.html">
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS v3 via CDN -->
     <link rel="stylesheet" href="styles.css">
-    
-    
     <style>
-        /* Base styles for animations (Subagent Beta will handle the JS) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        /* Hero background pattern */
-        .hero-bg {
-            background-image: 
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.8), rgba(6, 182, 212, 0.9)),
-                url('assets/hero.jpg');
-            background-size: cover;
-            background-position: center;
-        }
+        @keyframes pulseGlow { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:.7;transform:scale(1.05)} }
+        .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease-out,transform .7s ease-out; }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        .hover-lift { transition:transform .3s ease,box-shadow .3s ease; }
+        .hover-lift:hover { transform:translateY(-5px); }
+        .glass { background:rgba(255,255,255,.03); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.08); }
+        .glass-card { background:rgba(10,10,30,.7); backdrop-filter:blur(24px); border:1px solid rgba(59,130,246,.15); }
+        .text-gradient { background:linear-gradient(135deg,#60a5fa,#22d3ee,#818cf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .glow-line { height:2px; background:linear-gradient(90deg,transparent,#2563eb,#22d3ee,transparent); }
+        ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:#080818} ::-webkit-scrollbar-thumb{background:#2563eb;border-radius:3px}
+
+        /* FAQ Accordion */
+        .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .4s ease, padding .3s ease; }
+        .faq-item.open .faq-answer { max-height:500px; padding-top:.75rem; }
+        .faq-item .faq-icon { transition:transform .3s ease; }
+        .faq-item.open .faq-icon { transform:rotate(45deg); }
+        .faq-item.open { border-color:rgba(59,130,246,0.4); background:rgba(37,99,235,0.05); }
+
+        /* Category tabs */
+        .tab-btn { transition:all .3s ease; }
+        .tab-btn.active { background:linear-gradient(135deg,#2563eb,#22d3ee); color:#fff; border-color:transparent; }
+        .faq-group { display:none; }
+        .faq-group.active { display:block; }
     </style>
     <script src="app.js" defer></script>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
+<body class="bg-[#06060f] text-gray-100 font-sans antialiased overflow-x-hidden selection:bg-blue-600 selection:text-white">
 
-        <!-- Header -->
-    <header class="bg-black text-white py-4 px-6 fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto flex justify-between items-center relative">
-            <!-- Left Menu -->
-            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-end pr-10">
-                <a href="index.html" class="hover:text-blue-500 transition-colors uppercase">Home</a>
-                <a href="about.html" class="hover:text-blue-500 transition-colors uppercase">About</a>
-                <a href="faq.html" class="hover:text-blue-500 transition-colors uppercase">FAQ</a>
+    <!-- HEADER -->
+    <header id="site-header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center relative">
+            <a href="index.html" class="flex-shrink-0 hover:opacity-80 transition-opacity z-10">
+                <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-11 object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold tracking-wide absolute left-0 right-0 justify-center pointer-events-none">
+                <a href="index.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">Home</a>
+                <a href="about.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">About</a>
+                <a href="faq.html" class="pointer-events-auto text-white hover:text-cyan-400 transition-colors uppercase">FAQ</a>
+                <a href="news.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">News</a>
+                <a href="contact.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">Contact</a>
             </nav>
-            
-            <!-- Center Logo -->
-            <div class="flex-shrink-0 flex justify-center">
-                <a href="index.html" class="hover:opacity-80 transition-opacity">
-                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-12 object-contain">
-                </a>
+            <div class="ml-auto flex items-center gap-4 z-10">
+                <a href="https://platform.phumimusic.com" class="hidden md:inline-flex items-center bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-2 px-6 rounded-full text-sm hover:shadow-[0_0_20px_rgba(37,99,235,0.6)] hover:scale-105 transition-all duration-300">LOGIN</a>
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 focus:outline-none z-[60]">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
             </div>
-
-            <!-- Right Menu -->
-            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-start pl-10">
-                <a href="news.html" class="hover:text-blue-500 transition-colors uppercase">News</a>
-                <a href="terms.html" class="hover:text-blue-500 transition-colors uppercase">Terms</a>
-                <a href="contact.html" class="hover:text-blue-500 transition-colors uppercase">Contact</a>
-            </nav>
-            
-            <!-- Login Button -->
-            <div class="absolute right-0 top-1/2 transform -translate-y-1/2">
-                <a href="https://platform.phumimusic.com" class="hidden lg:block bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-full text-sm transition-colors hover-lift">
-                    LOGIN
-                </a>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden absolute right-0 top-1/2 transform -translate-y-1/2 text-white hover:text-blue-500 focus:outline-none z-[60]">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
         </div>
     </header>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-drawer" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[55] flex flex-col items-center justify-center transform translate-x-full transition-transform duration-300 md:hidden">
-        <nav class="flex flex-col gap-6 text-center text-xl font-bold tracking-widest uppercase w-full px-10">
-            <a href="index.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Home</a>
-            <a href="about.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">About</a>
-            <a href="faq.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">FAQ</a>
-            <a href="news.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">News</a>
-            <a href="terms.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Terms</a>
-            <a href="contact.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Contact</a>
-            <a href="https://platform.phumimusic.com" class="mt-4 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-full text-lg transition-colors w-full">LOGIN</a>
+    <!-- MOBILE DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-[#06060f]/98 backdrop-blur-xl z-[55] flex flex-col items-center justify-center transform translate-x-full transition-transform duration-300 md:hidden">
+        <nav class="flex flex-col gap-5 text-center text-lg font-bold tracking-widest uppercase w-full px-10">
+            <a href="index.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">Home</a>
+            <a href="about.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">About</a>
+            <a href="faq.html" class="text-white hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">FAQ</a>
+            <a href="news.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">News</a>
+            <a href="contact.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">Contact</a>
+            <a href="https://platform.phumimusic.com" class="mt-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-4 rounded-full text-base w-full">LOGIN</a>
         </nav>
     </div>
 
+    <main>
+        <!-- HERO BANNER -->
+        <section class="relative min-h-[50vh] flex items-end overflow-hidden pt-24 pb-0" style="background:radial-gradient(ellipse at 50% 30%,rgba(37,99,235,0.2) 0%,transparent 65%),linear-gradient(135deg,#040410,#08081a);">
+            <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] h-64 rounded-full bg-blue-600/15 blur-[100px] animate-pulse-glow pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06060f] via-transparent to-transparent"></div>
 
-    <!-- Main Content -->
-    <main class="pt-32 pb-24 min-h-screen relative z-20 bg-[url('assets/policy_bg.jpg')] bg-cover bg-center bg-fixed">
-        <!-- Dark glass overlay -->
-        <div class="absolute inset-0 bg-black/85 backdrop-blur-[4px] z-0"></div>
-        
-        <div class="max-w-5xl mx-auto px-6 relative z-10">
-            
-            <!-- Hero Banner -->
-            <div class="text-center mb-16 reveal active">
-                <h2 class="text-xl md:text-2xl font-bold tracking-[0.3em] text-blue-500 mb-4 drop-shadow-md uppercase">Support</h2>
-                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black text-white uppercase tracking-wider mb-8 drop-shadow-lg">Frequently Asked Questions</h1>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 mx-auto rounded-full shadow-[0_0_15px_rgba(0,119,255,0.6)]"></div>
+            <div class="max-w-4xl mx-auto px-6 relative z-10 pb-20 w-full text-center">
+                <div class="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-gray-600 mb-6">
+                    <a href="index.html" class="hover:text-blue-400 transition-colors">Home</a>
+                    <span>/</span>
+                    <span class="text-blue-400">FAQ</span>
+                </div>
+                <span class="inline-block text-xs font-bold tracking-[0.4em] uppercase text-blue-500 mb-4">Help Center</span>
+                <h1 class="text-5xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight text-white mb-6 leading-none">
+                    Frequently<br><span class="text-gradient">Asked</span>
+                </h1>
+                <p class="text-gray-400 text-lg font-light max-w-xl mx-auto">Everything you need to know about Phumi Music. Can't find your answer? <a href="contact.html" class="text-blue-400 hover:text-cyan-400 transition-colors font-semibold">Contact us.</a></p>
             </div>
-            
-            <!-- FAQs Container -->
-            <div class="space-y-6 reveal">
-                
-                <!-- FAQ 1 -->
-                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] shadow-xl hover:bg-black/80 hover:border-blue-500/30 transition-all duration-300 group">
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-600 transition-colors">Is distribution really free?</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                        Yes! Phumi Music is 100% free to use. We do not charge upfront fees, annual fees, or hidden costs. We believe in democratizing music distribution so you can get your music on Spotify, Apple Music, and TikTok at absolutely zero cost.
-                    </p>
+            <div class="absolute bottom-0 left-0 right-0 glow-line opacity-40"></div>
+        </section>
+
+        <!-- CATEGORY TABS + FAQ -->
+        <section class="py-20 bg-[#07070f]">
+            <div class="max-w-4xl mx-auto px-6">
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap gap-3 justify-center mb-14 reveal">
+                    <button class="tab-btn active glass border border-white/10 text-sm font-bold px-6 py-2.5 rounded-full uppercase tracking-wide" data-tab="general">General</button>
+                    <button class="tab-btn glass border border-white/10 text-gray-400 text-sm font-bold px-6 py-2.5 rounded-full uppercase tracking-wide" data-tab="distribution">Distribution</button>
+                    <button class="tab-btn glass border border-white/10 text-gray-400 text-sm font-bold px-6 py-2.5 rounded-full uppercase tracking-wide" data-tab="royalties">Royalties</button>
+                    <button class="tab-btn glass border border-white/10 text-gray-400 text-sm font-bold px-6 py-2.5 rounded-full uppercase tracking-wide" data-tab="technical">Technical</button>
                 </div>
 
-                <!-- FAQ 2 -->
-                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] shadow-xl hover:bg-black/80 hover:border-blue-500/30 transition-all duration-300 group">
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-600 transition-colors">How and when do I get paid?</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                        You keep 100% of the royalties you earn. Payments are processed monthly, roughly 45 to 60 days after the end of the month in which the streams occurred (as dictated by the stores). You can withdraw your earnings directly to your bank account or PayPal once you reach the minimum $10 threshold.
-                    </p>
+                <!-- GENERAL -->
+                <div class="faq-group active space-y-4 reveal" id="tab-general">
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">What is Phumi Music?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Phumi Music is a free music distribution platform that allows independent artists to upload their music and distribute it to 50+ streaming stores worldwide — including Spotify, Apple Music, TikTok, Amazon Music, YouTube Music, and many more. We take zero commission on your royalties.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Is Phumi Music really free?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Yes, 100% free. There are no subscription fees, no annual charges, and no per-release fees. We do not take any percentage of your royalties either. You keep every cent you earn from your music.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Who can use Phumi Music?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Any independent artist, band, producer, or record label can use Phumi Music. Whether you're releasing your very first track or managing a full catalog, our platform is designed to scale with your career.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Do I retain ownership of my music?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Absolutely. You retain 100% ownership and copyright of all your music. Phumi Music acts only as a distributor — we never claim any rights to your creative work.</div>
+                    </div>
                 </div>
 
-                <!-- FAQ 3 -->
-                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] shadow-xl hover:bg-black/80 hover:border-blue-500/30 transition-all duration-300 group">
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-600 transition-colors">How long does it take for my music to go live?</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                        Most releases are approved by our moderation team within 24-48 hours. After approval, it typically takes 1 to 3 days for your music to appear on major stores like Spotify and Apple Music. We recommend uploading your release at least 2 weeks in advance if you want to pitch it for editorial playlists.
-                    </p>
+                <!-- DISTRIBUTION -->
+                <div class="faq-group space-y-4 reveal" id="tab-distribution">
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">How long does distribution take?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Most stores go live within 24–72 hours of submission. Spotify and Apple Music typically process within 24 hours. Some smaller stores may take up to 5 business days. We recommend submitting your release at least 1 week before your planned release date.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Which stores do you distribute to?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">We deliver to 50+ stores including Spotify, Apple Music, Amazon Music, YouTube Music, TikTok, Deezer, Tidal, Pandora, iHeart Radio, Napster, Tencent Music (for China), and many more global and regional platforms.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Can I set a future release date?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Yes! During the upload process, you can schedule your release for any future date. This allows you to build hype and get Spotify's pre-save and Apple Music pre-order features activated ahead of launch.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Can I remove a release from stores?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Yes, you can take down any release at any time from your dashboard. Removal from stores typically takes 24–72 hours. Note that any stream counts or reviews on those platforms cannot be restored once removed.</div>
+                    </div>
                 </div>
 
-                <!-- FAQ 4 -->
-                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] shadow-xl hover:bg-black/80 hover:border-blue-500/30 transition-all duration-300 group">
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-600 transition-colors">Can I distribute cover songs?</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                        Absolutely! However, if you are releasing a cover song, you must obtain a mechanical license to legally distribute it. Once you have the license, simply check the "Cover Song" box during the upload process and provide the necessary licensing details.
-                    </p>
+                <!-- ROYALTIES -->
+                <div class="faq-group space-y-4 reveal" id="tab-royalties">
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">How do I get paid?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Royalties are collected from all stores monthly and deposited directly to your registered payment method (bank account or PayPal). Payments are processed within the first 10 days of each month for the previous month's earnings.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">What percentage of royalties do I keep?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">You keep 100% of your net royalties. Phumi Music does not deduct any commission or service fee from your earnings. The only deductions are from the DSPs themselves (e.g., Spotify pays approximately $0.003–$0.005 per stream, which is the store's rate, not our fee).</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Is there a minimum payout threshold?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Yes, the minimum payout threshold is $10 USD. If your balance is below this amount, it will roll over to the following month until it reaches the minimum threshold for withdrawal.</div>
+                    </div>
                 </div>
 
-                <!-- FAQ 5 -->
-                <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] shadow-xl hover:bg-black/80 hover:border-blue-500/30 transition-all duration-300 group">
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-600 transition-colors">Do I keep 100% of my rights?</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                        Yes, completely. When you distribute with Phumi Music, you retain 100% ownership of your master recordings and publishing rights. We act strictly as a distributor to get your music into stores and collect your royalties on your behalf.
-                    </p>
+                <!-- TECHNICAL -->
+                <div class="faq-group space-y-4 reveal" id="tab-technical">
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">What audio formats do you accept?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">We accept WAV (recommended, 16-bit or 24-bit, 44.1kHz minimum), FLAC, and high-quality MP3 (320kbps minimum). For best results and platform compatibility, we strongly recommend submitting WAV files.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">What are the cover art requirements?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Cover art must be a perfect square (1:1 ratio), minimum 3000×3000 pixels, in JPG or PNG format. It should not contain any store logos, URLs, or explicit imagery that violates platform guidelines.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Do you support ISRC and UPC codes?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Yes. We automatically assign ISRC codes to each track and UPC codes to each release at no extra charge. If you already have your own ISRC or UPC codes, you can enter them manually during the upload process.</div>
+                    </div>
+                    <div class="faq-item glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 border border-transparent">
+                        <div class="flex items-center justify-between gap-4" onclick="toggleFaq(this.parentElement)">
+                            <h3 class="text-white font-bold text-base">Can I edit my release after it goes live?</h3>
+                            <div class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl font-black">+</div>
+                        </div>
+                        <div class="faq-answer text-gray-400 text-sm font-light leading-relaxed">Minor metadata updates (like lyrics, artist bio, or contributor credits) can be made after release. However, changing the audio file, track title, or artwork requires a new submission and may reset your stream counts on some platforms.</div>
+                    </div>
                 </div>
 
             </div>
-            
-            <!-- Contact Prompt -->
-            <div class="mt-16 text-center reveal">
-                <p class="text-gray-400 text-lg font-light mb-6">Still have questions? We're here to help.</p>
-                <a href="contact.html" class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-full text-sm tracking-widest uppercase transition-colors shadow-[0_0_20px_rgba(0,119,255,0.4)] hover-lift">
-                    Contact Support
-                </a>
-            </div>
+        </section>
 
-        </div>
+        <!-- CONTACT PROMPT -->
+        <section class="py-20 bg-[#06060f] relative overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-full max-w-xl h-40 bg-gradient-to-r from-blue-600/20 via-cyan-500/15 to-blue-600/20 blur-[80px] rounded-full animate-pulse-glow"></div>
+            </div>
+            <div class="absolute top-0 left-0 right-0 glow-line opacity-40"></div>
+            <div class="max-w-3xl mx-auto px-6 reveal relative z-10">
+                <div class="glass-card rounded-3xl p-10 md:p-14 text-center border border-blue-500/20">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-[0_0_25px_rgba(37,99,235,0.5)]">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h2 class="text-3xl font-black text-white mb-3 uppercase tracking-tight">Still Have Questions?</h2>
+                    <p class="text-gray-400 font-light text-lg mb-8">Our support team is available 7 days a week to help you with anything you need.</p>
+                    <a href="contact.html" class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black uppercase tracking-widest text-sm py-4 px-10 rounded-full hover:shadow-[0_0_40px_rgba(37,99,235,0.6)] hover:scale-105 transition-all duration-300 inline-flex items-center gap-2">
+                        Contact Support
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-black pt-10 pb-12 relative overflow-hidden bg-[url('assets/footer_bg.jpg')] bg-cover bg-center">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-[2px] z-0"></div>
-        
+    <!-- FOOTER -->
+    <footer class="bg-[#04040e] pt-16 pb-10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('assets/footer_bg.jpg')] bg-cover bg-center opacity-8"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#04040e]/80 to-[#04040e]"></div>
+        <div class="absolute top-0 left-0 right-0 glow-line opacity-30"></div>
         <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-8">
-
-                <div class="col-span-1 md:col-span-2">
-                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-16 mb-8 opacity-90">
-                    <p class="text-gray-400 text-lg max-w-sm font-light leading-relaxed">
-                        Empowering independent artists with free, unlimited music distribution and powerful tools to grow their careers.
-                    </p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-14 mb-6 opacity-90">
+                    <p class="text-gray-500 text-base max-w-sm font-light leading-relaxed mb-6">Empowering independent artists with free, unlimited music distribution and powerful tools to grow their careers globally.</p>
+                    <a href="mailto:support@phumimusic.com" class="text-blue-500 hover:text-cyan-400 transition-colors text-sm font-semibold">support@phumimusic.com</a>
                 </div>
-                
                 <div>
-                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-blue-500 pl-3">Explore</h4>
-                    <ul class="space-y-4 text-gray-400 font-light">
-                        <li><a href="index.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Home</a></li>
-                        <li><a href="about.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">About</a></li>
-                        <li><a href="faq.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">FAQ</a></li>
+                    <h4 class="font-black mb-6 text-white uppercase tracking-widest text-sm border-l-2 border-blue-500 pl-3">Explore</h4>
+                    <ul class="space-y-3 text-gray-500 text-sm font-light">
+                        <li><a href="index.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">About</a></li>
+                        <li><a href="faq.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">FAQ</a></li>
+                        <li><a href="news.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">News</a></li>
                     </ul>
                 </div>
-                
                 <div>
-                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-blue-500 pl-3">Support</h4>
-                    <ul class="space-y-4 text-gray-400 font-light">
-                        <li><a href="contact.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Contact Us</a></li>
-                        <li><a href="cookies.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Cookies</a></li>
-                        <li><a href="privacy.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Privacy Policy</a></li>
+                    <h4 class="font-black mb-6 text-white uppercase tracking-widest text-sm border-l-2 border-blue-500 pl-3">Support</h4>
+                    <ul class="space-y-3 text-gray-500 text-sm font-light">
+                        <li><a href="contact.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Terms of Service</a></li>
+                        <li><a href="cookies.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Cookie Policy</a></li>
                     </ul>
                 </div>
             </div>
-            
-            <div class="flex justify-center items-center text-sm text-gray-500 font-light mt-12">
+            <div class="glow-line opacity-20 mb-8"></div>
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-600 font-light">
                 <p>&copy; 2026 Phumi Music. All rights reserved.</p>
+                <p>Designed for independent artists worldwide 🎵</p>
             </div>
         </div>
     </footer>
 
+    <script>
+        // Header scroll
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) { header.classList.add('bg-[#06060f]/95','backdrop-blur-xl','border-b','border-white/5','shadow-[0_4px_30px_rgba(0,0,0,0.5)]'); header.classList.remove('bg-transparent'); }
+            else { header.classList.remove('bg-[#06060f]/95','backdrop-blur-xl','border-b','border-white/5','shadow-[0_4px_30px_rgba(0,0,0,0.5)]'); header.classList.add('bg-transparent'); }
+        });
+        // FAQ accordion
+        function toggleFaq(item) {
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+        // Category tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-400'); });
+                document.querySelectorAll('.faq-group').forEach(g => g.classList.remove('active'));
+                btn.classList.add('active'); btn.classList.remove('text-gray-400');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>

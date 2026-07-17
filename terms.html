@@ -3,235 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service | PHUMI MUSIC</title>
-    <meta name="description" content="Read the Phumi Music Terms of Service. Understand your rights and our policies regarding free music distribution.">
-    <meta name="keywords" content="music distribution, free music distribution, spotify, apple music, independent artists, record labels, music industry">
-    
-    <!-- Open Graph / Facebook -->
+    <title>Terms of Service – Phumi Music</title>
+    <meta name="description" content="Read the Phumi Music Terms of Service. Understand your rights and responsibilities as an artist using our free music distribution platform.">
+    <meta name="keywords" content="phumi music terms of service, music distribution terms, artist agreement, legal terms">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://phumimusic.com/terms.html">
-    <meta property="og:title" content="Terms of Service | PHUMI MUSIC">
-    <meta property="og:description" content="Read the Phumi Music Terms of Service. Understand your rights and our policies regarding free music distribution.">
+    <meta property="og:title" content="Terms of Service – Phumi Music">
+    <meta property="og:description" content="Read the Phumi Music Terms of Service and artist agreement.">
     <meta property="og:image" content="https://phumimusic.com/assets/hero.jpg">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://phumimusic.com/terms.html">
-    <meta property="twitter:title" content="Terms of Service | PHUMI MUSIC">
-    <meta property="twitter:description" content="Read the Phumi Music Terms of Service. Understand your rights and our policies regarding free music distribution.">
-    <meta property="twitter:image" content="https://phumimusic.com/assets/hero.jpg">
-    
-    <!-- Canonical -->
     <link rel="canonical" href="https://phumimusic.com/terms.html">
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS v3 via CDN -->
     <link rel="stylesheet" href="styles.css">
-    
-    
     <style>
-        /* Base styles for animations (Subagent Beta will handle the JS) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        /* Hero background pattern */
-        .hero-bg {
-            background-image: 
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.8), rgba(6, 182, 212, 0.9)),
-                url('assets/hero.jpg');
-            background-size: cover;
-            background-position: center;
-        }
+        @keyframes pulseGlow { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:.7;transform:scale(1.05)} }
+        .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease-out,transform .7s ease-out; }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        .glass { background:rgba(255,255,255,.03); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.08); }
+        .glass-card { background:rgba(10,10,30,.7); backdrop-filter:blur(24px); border:1px solid rgba(59,130,246,.15); }
+        .text-gradient { background:linear-gradient(135deg,#60a5fa,#22d3ee,#818cf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .glow-line { height:2px; background:linear-gradient(90deg,transparent,#2563eb,#22d3ee,transparent); }
+        ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:#080818} ::-webkit-scrollbar-thumb{background:#2563eb;border-radius:3px}
+
+        /* Sidebar TOC */
+        .toc-link { transition:all .25s ease; border-left:2px solid transparent; }
+        .toc-link:hover, .toc-link.active { color:#60a5fa; border-left-color:#2563eb; padding-left:12px; }
+
+        /* Legal sections */
+        .legal-section h2 { scroll-margin-top: 100px; }
+        .legal-section p, .legal-section li { color: #9ca3af; font-weight:300; line-height:1.8; font-size:.9375rem; }
+        .legal-section ul { list-style:disc; padding-left:1.5rem; space-y:4px; }
+        .legal-section li { margin-bottom:.5rem; }
     </style>
     <script src="app.js" defer></script>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
+<body class="bg-[#06060f] text-gray-100 font-sans antialiased overflow-x-hidden selection:bg-blue-600 selection:text-white">
 
-        <!-- Header -->
-    <header class="bg-black text-white py-4 px-6 fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto flex justify-between items-center relative">
-            <!-- Left Menu -->
-            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-end pr-10">
-                <a href="index.html" class="hover:text-blue-500 transition-colors uppercase">Home</a>
-                <a href="about.html" class="hover:text-blue-500 transition-colors uppercase">About</a>
-                <a href="faq.html" class="hover:text-blue-500 transition-colors uppercase">FAQ</a>
+    <!-- HEADER -->
+    <header id="site-header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center relative">
+            <a href="index.html" class="flex-shrink-0 hover:opacity-80 transition-opacity z-10">
+                <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-11 object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold tracking-wide absolute left-0 right-0 justify-center pointer-events-none">
+                <a href="index.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">Home</a>
+                <a href="about.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">About</a>
+                <a href="faq.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">FAQ</a>
+                <a href="news.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">News</a>
+                <a href="contact.html" class="pointer-events-auto text-gray-400 hover:text-cyan-400 transition-colors uppercase">Contact</a>
             </nav>
-            
-            <!-- Center Logo -->
-            <div class="flex-shrink-0 flex justify-center">
-                <a href="index.html" class="hover:opacity-80 transition-opacity">
-                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-12 object-contain">
-                </a>
+            <div class="ml-auto flex items-center gap-4 z-10">
+                <a href="https://platform.phumimusic.com" class="hidden md:inline-flex items-center bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-2 px-6 rounded-full text-sm hover:shadow-[0_0_20px_rgba(37,99,235,0.6)] hover:scale-105 transition-all duration-300">LOGIN</a>
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 focus:outline-none z-[60]">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
             </div>
-
-            <!-- Right Menu -->
-            <nav class="hidden md:flex flex-1 gap-8 text-sm font-semibold tracking-wide justify-start pl-10">
-                <a href="news.html" class="hover:text-blue-500 transition-colors uppercase">News</a>
-                <a href="terms.html" class="hover:text-blue-500 transition-colors uppercase">Terms</a>
-                <a href="contact.html" class="hover:text-blue-500 transition-colors uppercase">Contact</a>
-            </nav>
-            
-            <!-- Login Button -->
-            <div class="absolute right-0 top-1/2 transform -translate-y-1/2">
-                <a href="https://platform.phumimusic.com" class="hidden lg:block bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-full text-sm transition-colors hover-lift">
-                    LOGIN
-                </a>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden absolute right-0 top-1/2 transform -translate-y-1/2 text-white hover:text-blue-500 focus:outline-none z-[60]">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
         </div>
     </header>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-drawer" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[55] flex flex-col items-center justify-center transform translate-x-full transition-transform duration-300 md:hidden">
-        <nav class="flex flex-col gap-6 text-center text-xl font-bold tracking-widest uppercase w-full px-10">
-            <a href="index.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Home</a>
-            <a href="about.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">About</a>
-            <a href="faq.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">FAQ</a>
-            <a href="news.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">News</a>
-            <a href="terms.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Terms</a>
-            <a href="contact.html" class="text-white hover:text-blue-500 transition-colors py-2 border-b border-white/10 w-full">Contact</a>
-            <a href="https://platform.phumimusic.com" class="mt-4 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-full text-lg transition-colors w-full">LOGIN</a>
+    <!-- MOBILE DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-[#06060f]/98 backdrop-blur-xl z-[55] flex flex-col items-center justify-center transform translate-x-full transition-transform duration-300 md:hidden">
+        <nav class="flex flex-col gap-5 text-center text-lg font-bold tracking-widest uppercase w-full px-10">
+            <a href="index.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">Home</a>
+            <a href="about.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">About</a>
+            <a href="faq.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">FAQ</a>
+            <a href="news.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">News</a>
+            <a href="contact.html" class="text-gray-400 hover:text-blue-400 transition-colors py-3 border-b border-white/10 w-full">Contact</a>
+            <a href="https://platform.phumimusic.com" class="mt-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-4 rounded-full text-base w-full">LOGIN</a>
         </nav>
     </div>
 
-
-    <!-- Main Content -->
-    <main class="pt-32 pb-24 min-h-screen relative z-20 bg-[url('assets/policy_bg.jpg')] bg-cover bg-center bg-fixed">
-        <!-- Dark glass overlay -->
-        <div class="absolute inset-0 bg-black/85 backdrop-blur-[4px] z-0"></div>
-        
-        <div class="max-w-5xl mx-auto px-6 relative z-10">
-            
-            <!-- Hero Banner -->
-            <div class="text-center mb-16 reveal active">
-                <h2 class="text-xl md:text-2xl font-bold tracking-[0.3em] text-blue-500 mb-4 drop-shadow-md uppercase">Legal</h2>
-                <h1 class="text-3xl sm:text-4xl md:text-6xl font-black text-white uppercase tracking-wider mb-8 drop-shadow-lg">Terms of Service</h1>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 mx-auto rounded-full shadow-[0_0_15px_rgba(0,119,255,0.6)]"></div>
-            </div>
-            
-            <!-- Terms Content Container -->
-            <div class="bg-black/60 backdrop-blur-xl border border-white/10 p-10 md:p-16 rounded-[2rem] shadow-2xl reveal prose prose-invert prose-lg max-w-none">
-                
-                <p class="text-gray-400 font-light mb-8 italic">Last Updated: July 17, 2026</p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">1. Acceptance of Terms</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    By creating an account and utilizing the music distribution services provided by Phumi Music ("we," "us," or "our"), you ("Artist," "User," or "you") agree to be bound by these Terms of Service. If you do not agree to these terms, you must not use our platform.
-                </p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">2. License Grant</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    By uploading your sound recordings ("Masters"), musical works ("Compositions"), and related artwork ("Metadata") to Phumi Music, you grant us a non-exclusive, worldwide, royalty-free license to reproduce, distribute, publicly perform, and digitally transmit your content to our partner Digital Service Providers (DSPs) such as Spotify, Apple Music, and TikTok. 
-                </p>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    You explicitly authorize Phumi Music to act as your intermediary to collect royalties generated from the exploitation of your music on these DSPs.
-                </p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">3. Copyright & Ownership</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    <strong>You retain 100% ownership</strong> of all your Masters, Compositions, and Metadata. Phumi Music does not claim any ownership rights over your intellectual property. Our relationship is strictly that of a distributor.
-                </p>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    You represent and warrant that you own or have obtained all necessary rights, licenses, consents, and permissions to distribute the content you upload, including but not limited to samples, beats, and cover song licenses.
-                </p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">4. Royalties & Payments</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    Phumi Music operates on a 100% royalty payout model. You will receive 100% of the net royalties we collect from DSPs on your behalf, minus any applicable taxes or third-party payment processing fees (e.g., PayPal fees).
-                </p>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    Royalties are typically accounted for and reported 45 to 60 days following the end of the month in which the streams occurred. You may request a payout once your account balance reaches the minimum threshold of $10.00 USD.
-                </p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">5. Prohibited Content & Artificial Streaming</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    You agree NOT to upload content that:
-                </p>
-                <ul class="list-disc pl-6 text-gray-400 font-light space-y-2 mb-6">
-                    <li>Infringes on the copyright, trademark, or intellectual property of any third party.</li>
-                    <li>Contains hate speech, incites violence, or violates the content guidelines of our partner DSPs.</li>
-                    <li>Consists of un-licensed cover songs, remixes, or uncleared samples.</li>
-                </ul>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    <strong>Artificial Streaming:</strong> You are strictly prohibited from using bots, click-farms, or deceptive services to artificially inflate your stream counts. If Phumi Music or our DSP partners detect fraudulent streaming activity on your releases, we reserve the right to freeze your account, withhold royalties, and remove your catalog from stores without notice.
-                </p>
-
-                <h3 class="text-2xl font-bold text-white mb-4 mt-8">6. Account Termination</h3>
-                <p class="text-gray-400 font-light leading-relaxed mb-6">
-                    You may terminate your account and request takedowns of your catalog at any time through your dashboard. Takedowns typically take 5-14 business days to reflect across all stores. We reserve the right to terminate your account immediately if you breach these Terms of Service.
-                </p>
-
-                <div class="mt-12 pt-8 border-t border-white/10 text-center">
-                    <p class="text-gray-400 font-light">
-                        If you have any questions regarding these Terms, please contact our legal team at <a href="mailto:legal@phumimusic.com" class="text-cyan-400 hover:text-blue-500 transition-colors">legal@phumimusic.com</a>.
-                    </p>
+    <main>
+        <!-- HERO BANNER -->
+        <section class="relative min-h-[42vh] flex items-end overflow-hidden pt-24 pb-0" style="background:radial-gradient(ellipse at 50% 20%,rgba(37,99,235,0.15) 0%,transparent 60%),linear-gradient(135deg,#040410,#07071a);">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06060f] via-transparent to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-6 relative z-10 pb-16 w-full">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gray-600 mb-6">
+                    <a href="index.html" class="hover:text-blue-400 transition-colors">Home</a>
+                    <span>/</span>
+                    <span class="text-blue-400">Terms of Service</span>
                 </div>
-                
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+                    <div>
+                        <span class="inline-block text-xs font-bold tracking-[0.4em] uppercase text-blue-500 mb-4">Legal</span>
+                        <h1 class="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
+                            Terms of <span class="text-gradient">Service</span>
+                        </h1>
+                    </div>
+                    <div class="glass border border-blue-500/20 rounded-2xl px-6 py-4 flex-shrink-0">
+                        <p class="text-gray-600 text-xs uppercase tracking-widest mb-1 font-bold">Effective Date</p>
+                        <p class="text-white font-black text-lg">January 1, 2026</p>
+                    </div>
+                </div>
             </div>
-        </div>
+            <div class="absolute bottom-0 left-0 right-0 glow-line opacity-40"></div>
+        </section>
+
+        <!-- CONTENT + SIDEBAR -->
+        <section class="py-20 bg-[#07070f]">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+                    <!-- Sticky Sidebar TOC -->
+                    <aside class="hidden lg:block w-64 flex-shrink-0 sticky top-28">
+                        <div class="glass-card rounded-2xl p-6 border border-blue-500/15">
+                            <h3 class="text-xs font-black uppercase tracking-widest text-blue-400 mb-5">Table of Contents</h3>
+                            <nav class="space-y-1">
+                                <a href="#acceptance" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">1. Acceptance of Terms</a>
+                                <a href="#services" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">2. Description of Services</a>
+                                <a href="#account" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">3. Account Registration</a>
+                                <a href="#content" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">4. Content & Ownership</a>
+                                <a href="#royalties" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">5. Royalties & Payments</a>
+                                <a href="#prohibited" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">6. Prohibited Content</a>
+                                <a href="#termination" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">7. Termination</a>
+                                <a href="#liability" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">8. Limitation of Liability</a>
+                                <a href="#changes" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">9. Changes to Terms</a>
+                                <a href="#contact-legal" class="toc-link block text-gray-500 text-sm py-2 px-3 rounded-r-lg">10. Contact</a>
+                            </nav>
+                        </div>
+                    </aside>
+
+                    <!-- Legal Content -->
+                    <div class="flex-1 legal-section space-y-12 max-w-3xl">
+
+                        <div id="acceptance" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">1</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Acceptance of Terms</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p>By accessing or using Phumi Music ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not use the Platform. These Terms constitute a legally binding agreement between you and Phumi Music Ltd.</p>
+                        </div>
+
+                        <div id="services" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">2</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Description of Services</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">Phumi Music provides a music distribution platform that allows artists, bands, and rights holders to distribute their original music to digital streaming platforms and online stores worldwide. Our services include, but are not limited to:</p>
+                            <ul>
+                                <li>Digital music distribution to 50+ streaming platforms and stores</li>
+                                <li>ISRC and UPC code generation</li>
+                                <li>Royalty collection and reporting</li>
+                                <li>Real-time analytics and stream tracking</li>
+                                <li>Artist dashboard and release management tools</li>
+                            </ul>
+                        </div>
+
+                        <div id="account" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">3</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Account Registration</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">To use Phumi Music, you must create an account. You agree to:</p>
+                            <ul>
+                                <li>Provide accurate, current, and complete information during registration</li>
+                                <li>Maintain and promptly update your account information</li>
+                                <li>Keep your password secure and confidential</li>
+                                <li>Accept responsibility for all activities that occur under your account</li>
+                                <li>Notify us immediately of any unauthorized use of your account</li>
+                            </ul>
+                            <p class="mt-4">You must be at least 18 years old to create an account. If you are under 18, you may only use the Platform with parental or guardian consent.</p>
+                        </div>
+
+                        <div id="content" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">4</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Content & Ownership</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">You retain 100% ownership and copyright of all music and content you upload to Phumi Music. By uploading content, you grant Phumi Music a non-exclusive, worldwide, royalty-free license to distribute, reproduce, and deliver your content to third-party platforms as directed by you.</p>
+                            <p>You represent and warrant that you own or have the necessary rights to all content you upload, and that such content does not infringe any third-party intellectual property rights.</p>
+                        </div>
+
+                        <div id="royalties" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">5</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Royalties & Payments</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">Phumi Music collects royalties from digital streaming platforms on your behalf and passes 100% of net royalties to you. "Net royalties" refers to the amounts received by Phumi Music from DSPs after their own deductions.</p>
+                            <ul>
+                                <li>Royalty payments are processed monthly for the prior month's earnings</li>
+                                <li>A minimum payout threshold of $10 USD applies</li>
+                                <li>Payments are made via bank transfer or PayPal</li>
+                                <li>Phumi Music is not responsible for delays caused by DSPs or payment processors</li>
+                            </ul>
+                        </div>
+
+                        <div id="prohibited" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">6</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Prohibited Content</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">You may not upload content that:</p>
+                            <ul>
+                                <li>Infringes any copyright, trademark, or intellectual property rights</li>
+                                <li>Contains hate speech, discrimination, or content promoting violence</li>
+                                <li>Is fraudulent, deceptive, or misleading</li>
+                                <li>Violates any applicable laws or regulations</li>
+                                <li>Contains samples or interpolations without proper clearance</li>
+                                <li>Is generated entirely by AI without significant human creative input (subject to platform-specific guidelines)</li>
+                            </ul>
+                        </div>
+
+                        <div id="termination" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">7</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Termination</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-4">Either party may terminate this agreement at any time. You may close your account via your dashboard settings. Phumi Music reserves the right to suspend or terminate your account if you violate these Terms, engage in fraudulent activity, or misuse the Platform.</p>
+                            <p>Upon termination, your releases will be removed from stores within 24–72 hours. Any outstanding royalties owed to you will be paid out within 30 days of termination.</p>
+                        </div>
+
+                        <div id="liability" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">8</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Limitation of Liability</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p>Phumi Music is provided "as is" without warranties of any kind. To the fullest extent permitted by law, Phumi Music shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Platform, including but not limited to loss of revenue, loss of data, or service interruptions.</p>
+                        </div>
+
+                        <div id="changes" class="glass-card rounded-2xl p-8">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">9</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Changes to Terms</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p>Phumi Music reserves the right to modify these Terms at any time. We will notify you of material changes via email or a prominent notice on the Platform. Your continued use of the Platform following such notice constitutes your acceptance of the updated Terms.</p>
+                        </div>
+
+                        <div id="contact-legal" class="glass-card rounded-2xl p-8 border border-blue-500/25">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center text-white font-black text-sm flex-shrink-0">10</div>
+                                <h2 class="text-xl font-black text-white uppercase tracking-wide">Contact</h2>
+                            </div>
+                            <div class="glow-line mb-6 opacity-30"></div>
+                            <p class="mb-5">If you have any questions about these Terms, please contact our legal team:</p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="mailto:support@phumimusic.com" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm px-6 py-3 rounded-full hover:shadow-[0_0_20px_rgba(37,99,235,0.5)] hover:scale-105 transition-all duration-300">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    support@phumimusic.com
+                                </a>
+                                <a href="contact.html" class="inline-flex items-center gap-2 glass border border-white/10 text-white font-bold text-sm px-6 py-3 rounded-full hover:border-blue-500/50 transition-all duration-300">
+                                    Contact Form
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-black pt-10 pb-12 relative overflow-hidden bg-[url('assets/footer_bg.jpg')] bg-cover bg-center">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-[2px] z-0"></div>
-        
+    <!-- FOOTER -->
+    <footer class="bg-[#04040e] pt-16 pb-10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('assets/footer_bg.jpg')] bg-cover bg-center opacity-8"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#04040e]/80 to-[#04040e]"></div>
+        <div class="absolute top-0 left-0 right-0 glow-line opacity-30"></div>
         <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-8">
-
-                <div class="col-span-1 md:col-span-2">
-                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-16 mb-8 opacity-90">
-                    <p class="text-gray-400 text-lg max-w-sm font-light leading-relaxed">
-                        Empowering independent artists with free, unlimited music distribution and powerful tools to grow their careers.
-                    </p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <img src="assets/logo.png?v=3" alt="Phumi Music Logo" class="h-14 mb-6 opacity-90">
+                    <p class="text-gray-500 text-base max-w-sm font-light leading-relaxed mb-6">Empowering independent artists with free, unlimited music distribution and powerful tools to grow their careers globally.</p>
+                    <a href="mailto:support@phumimusic.com" class="text-blue-500 hover:text-cyan-400 transition-colors text-sm font-semibold">support@phumimusic.com</a>
                 </div>
-                
                 <div>
-                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-blue-500 pl-3">Explore</h4>
-                    <ul class="space-y-4 text-gray-400 font-light">
-                        <li><a href="index.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Home</a></li>
-                        <li><a href="about.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">About</a></li>
-                        <li><a href="faq.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">FAQ</a></li>
+                    <h4 class="font-black mb-6 text-white uppercase tracking-widest text-sm border-l-2 border-blue-500 pl-3">Explore</h4>
+                    <ul class="space-y-3 text-gray-500 text-sm font-light">
+                        <li><a href="index.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">About</a></li>
+                        <li><a href="faq.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">FAQ</a></li>
+                        <li><a href="news.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">News</a></li>
                     </ul>
                 </div>
-                
                 <div>
-                    <h4 class="font-black mb-8 text-white uppercase tracking-widest border-l-2 border-blue-500 pl-3">Support</h4>
-                    <ul class="space-y-4 text-gray-400 font-light">
-                        <li><a href="contact.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Contact Us</a></li>
-                        <li><a href="cookies.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Cookies</a></li>
-                        <li><a href="privacy.html" class="hover:text-white hover:translate-x-1 inline-block transition-transform">Privacy Policy</a></li>
+                    <h4 class="font-black mb-6 text-white uppercase tracking-widest text-sm border-l-2 border-blue-500 pl-3">Support</h4>
+                    <ul class="space-y-3 text-gray-500 text-sm font-light">
+                        <li><a href="contact.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Terms of Service</a></li>
+                        <li><a href="cookies.html" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Cookie Policy</a></li>
                     </ul>
                 </div>
             </div>
-            
-            <div class="flex justify-center items-center text-sm text-gray-500 font-light mt-12">
+            <div class="glow-line opacity-20 mb-8"></div>
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-600 font-light">
                 <p>&copy; 2026 Phumi Music. All rights reserved.</p>
+                <p>Designed for independent artists worldwide 🎵</p>
             </div>
         </div>
     </footer>
 
+    <script>
+        // Header scroll
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) { header.classList.add('bg-[#06060f]/95','backdrop-blur-xl','border-b','border-white/5','shadow-[0_4px_30px_rgba(0,0,0,0.5)]'); header.classList.remove('bg-transparent'); }
+            else { header.classList.remove('bg-[#06060f]/95','backdrop-blur-xl','border-b','border-white/5','shadow-[0_4px_30px_rgba(0,0,0,0.5)]'); header.classList.add('bg-transparent'); }
+        });
+        // Sidebar TOC active state on scroll
+        const sections = document.querySelectorAll('.legal-section [id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) current = sec.id; });
+            tocLinks.forEach(link => { link.classList.toggle('active', link.getAttribute('href') === '#' + current); });
+        });
+    </script>
 </body>
 </html>
