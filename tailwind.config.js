@@ -8,9 +8,9 @@ module.exports = {
       },
       colors: {
         brand: {
-          pink: '#FF0055',
-          orange: '#f97316',
-          amber: '#b45309'
+          pink: '#0077FF',
+          orange: '#2563eb',
+          amber: '#0891b2'
         }
       }
     }
